@@ -1,0 +1,113 @@
+/* ============================================================
+   animations.css — keyframes, reveal, reduced-motion
+   ============================================================ */
+
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateY(26px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) rotateY(-14deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(232, 194, 106, .28); }
+  50%      { box-shadow: 0 0 30px rgba(232, 194, 106, .5); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes auroraDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+  100% { transform: translate3d(-3vw, 5vh, 0) scale(.96); }
+}
+@keyframes runeFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); opacity: .55; }
+  50%      { transform: translateY(-12px) rotate(6deg); opacity: 1; }
+}
+@keyframes auraSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes auraPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .6; }
+  50%      { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+}
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateY(18px) scale(.992); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes goldShimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes heroGlow {
+  0%, 100% { box-shadow: var(--shadow), 0 0 60px rgba(139, 108, 240, .18); }
+  50%      { box-shadow: var(--shadow), 0 0 92px rgba(232, 194, 106, .24); }
+}
+
+/* reveal khi cuộn — class .reveal do JS thêm vào để an toàn khi tắt JS */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.hero-art {
+  animation: cardIn .9s cubic-bezier(.2, .75, .25, 1) both,
+    heroGlow 9s ease-in-out 1s infinite;
+}
+.hero-badge { animation: glowPulse 5s ease-in-out infinite; }
+.brand-avatar { animation: glowPulse 4s ease-in-out infinite; }
+
+/* tiêu đề vàng ánh kim */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 em, h2 em {
+    background: linear-gradient(100deg,
+      var(--gold) 0%, var(--gold-2) 28%, #fff6d8 50%, var(--gold-2) 72%, var(--gold) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--gold);
+    animation: goldShimmer 10s linear infinite;
+  }
+}
+
+/* bảng bói mở ra nhẹ nhàng */
+.view.panel-view:not([hidden]) .sheet {
+  animation: sheetIn .5s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* tôn trọng người dùng muốn giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .aurora i, .hero-runes span, .aura span, .hero-badge, .brand-avatar,
+  .hero-art, .feature-card::before, .gallery-item::after {
+    animation: none !important;
+  }
+  .glow-follow { display: none; }
+  h1 em, h2 em {
+    animation: none !important;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--gold);
+  }
+  .view.panel-view:not([hidden]) .sheet { animation: none; }
+}

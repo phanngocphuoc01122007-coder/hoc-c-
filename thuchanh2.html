@@ -1,0 +1,210 @@
+!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="bai1.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root {
+    --bg:#f3f5f2; --panel:#fff; --ink:#1c2420; --muted:#5d6b63; --line:#d9dfda;
+    --accent:#1f5c46; --accent-ink:#fff; --danger:#b3261e; color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121815; --panel:#1b231f; --ink:#eaf0ec; --muted:#9fb0a6; --line:#2c3832;
+            --accent:#6fcf9f; --accent-ink:#0c1a13; --danger:#f2b8b5; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family:"Be Vietnam Pro",system-ui,sans-serif; background:var(--bg); color:var(--ink);
+         display:grid; place-items:center; padding:24px; }
+  .card { width:100%; max-width:420px; background:var(--panel); border:1px solid var(--line);
+          border-radius:16px; padding:32px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; line-height:1.3; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:.95rem; line-height:1.5; }
+  .tabs { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line);
+          border-radius:999px; padding:4px; margin-bottom:20px; }
+  .tabs button { font:inherit; font-weight:500; border:0; background:transparent; color:var(--muted);
+                 padding:8px; border-radius:999px; cursor:pointer; }
+  .tabs button[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); }
+  label { display:block; font-size:.9rem; font-weight:500; margin:14px 0 6px; }
+  input { width:100%; font:inherit; padding:11px 12px; border:1px solid var(--line); border-radius:10px;
+          background:transparent; color:var(--ink); }
+  input:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .submit { width:100%; margin-top:20px; font:inherit; font-weight:700; padding:12px; border:0;
+            border-radius:10px; background:var(--accent); color:var(--accent-ink); cursor:pointer; }
+  .submit:disabled { opacity:.6; cursor:wait; }
+  .divider { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:.85rem; margin:20px 0; }
+  .divider::before, .divider::after { content:""; flex:1; height:1px; background:var(--line); }
+  #g-button { display:flex; justify-content:center; min-height:44px; }
+  .error { color:var(--danger); font-size:.9rem; margin-top:14px; line-height:1.5; }
+  .profile { text-align:center; }
+  .profile img { width:88px; height:88px; border-radius:50%; object-fit:cover; border:2px solid var(--line); margin-bottom:14px; }
+  .avatar-fallback { width:88px; height:88px; border-radius:50%; background:var(--accent); color:var(--accent-ink);
+                     display:grid; place-items:center; font-size:2rem; font-weight:700; margin:0 auto 14px; }
+  .out { font:inherit; font-weight:500; padding:10px 22px; border:1px solid var(--line); border-radius:999px;
+         background:transparent; color:var(--ink); cursor:pointer; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="view-auth">
+    <h1 id="title">Đăng nhập</h1>
+    <p class="sub" id="subtitle">Chào mừng bạn quay lại.</p>
+ 
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-selected="true">Đăng nhập</button>
+      <button type="button" role="tab" id="tab-register" aria-selected="false">Đăng ký</button>
+    </div>
+ 
+    <form id="form" novalidate>
+      <div id="name-field" hidden>
+        <label for="name">Tên của bạn</label>
+        <input id="name" type="text" autocomplete="name">
+      </div>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="password">Mật khẩu</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="submit" id="submit" type="submit">Đăng nhập</button>
+    </form>
+ 
+    <div class="divider">hoặc</div>
+    <div id="g-button"></div>
+    <div id="error" class="error" role="alert" hidden></div>
+  </section>
+ 
+  <section id="view-profile" class="profile" hidden>
+    <div id="avatar-wrap"></div>
+    <h1 id="p-name"></h1>
+    <p class="sub" id="p-email"></p>
+    <button class="out" id="signout" type="button">Đăng xuất</button>
+  </section>
+</main>
+ 
+<script>
+  const $ = (id) => document.getElementById(id);
+  let mode = "login";
+ 
+  async function api(path, options = {}) {
+    const res = await fetch(path, {
+      method: options.method || "GET",
+      headers: { "Content-Type": "application/json" },
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Có lỗi xảy ra. Hãy thử lại.");
+    return data;
+  }
+ 
+  function showError(msg) { $("error").textContent = msg || ""; $("error").hidden = !msg; }
+ 
+  function setMode(next) {
+    mode = next;
+    const isLogin = mode === "login";
+    $("tab-login").setAttribute("aria-selected", isLogin);
+    $("tab-register").setAttribute("aria-selected", !isLogin);
+    $("name-field").hidden = isLogin;
+    $("title").textContent = isLogin ? "Đăng nhập" : "Tạo tài khoản";
+    $("subtitle").textContent = isLogin ? "Chào mừng bạn quay lại." : "Chỉ mất một phút để bắt đầu.";
+    $("submit").textContent = isLogin ? "Đăng nhập" : "Đăng ký";
+    $("password").autocomplete = isLogin ? "current-password" : "new-password";
+    showError("");
+  }
+ 
+  function showProfile(user) {
+    $("view-auth").hidden = true;
+    $("view-profile").hidden = false;
+    $("p-name").textContent = user.name;
+    $("p-email").textContent = user.email;
+    const wrap = $("avatar-wrap");
+    wrap.textContent = "";
+    if (user.picture) {
+      const img = document.createElement("img");
+      img.src = user.picture; img.alt = "Ảnh đại diện"; img.referrerPolicy = "no-referrer";
+      wrap.appendChild(img);
+    } else {
+      const d = document.createElement("div");
+      d.className = "avatar-fallback";
+      d.textContent = (user.name || "?").charAt(0).toUpperCase();
+      wrap.appendChild(d);
+    }
+  }
+ 
+  function showAuth() {
+    $("view-profile").hidden = true;
+    $("view-auth").hidden = false;
+    $("form").reset();
+    showError("");
+  }
+ 
+  $("tab-login").onclick = () => setMode("login");
+  $("tab-register").onclick = () => setMode("register");
+ 
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showError("");
+    $("submit").disabled = true;
+    try {
+      const body = { email: $("email").value, password: $("password").value };
+      if (mode === "register") body.name = $("name").value;
+      const data = await api(mode === "login" ? "/api/login" : "/api/register", { method: "POST", body });
+      showProfile(data.user);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      $("submit").disabled = false;
+    }
+  });
+ 
+  $("signout").onclick = async () => {
+    try { await api("/api/logout", { method: "POST" }); } catch (e) {}
+    if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
+    showAuth();
+  };
+ 
+  async function handleGoogle(response) {
+    try {
+      const data = await api("/api/auth/google", { method: "POST", body: { credential: response.credential } });
+      showProfile(data.user);
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+ 
+  function initGoogle(clientId) {
+    if (!clientId) { $("g-button").hidden = true; document.querySelector(".divider").hidden = true; return; }
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (window.google && google.accounts) {
+        clearInterval(timer);
+        google.accounts.id.initialize({ client_id: clientId, callback: handleGoogle });
+        google.accounts.id.renderButton($("g-button"), {
+          theme: "outline", size: "large", shape: "pill", locale: "vi", width: 300
+        });
+      } else if (++tries > 50) {
+        clearInterval(timer);
+        showError("Không tải được nút đăng nhập Google. Kiểm tra mạng rồi tải lại trang.");
+      }
+    }, 100);
+  }
+ 
+  (async function start() {
+    try {
+      const me = await api("/api/me");
+      showProfile(me.user);
+    } catch (e) { /* chưa đăng nhập */ }
+    try {
+      const cfg = await api("/api/config");
+      initGoogle(cfg.googleClientId);
+    } catch (e) { initGoogle(""); }
+  })();
+</script>
+</body>
+</html>
+ 
+

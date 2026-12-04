@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanaka — Bói Toán &amp; Thầy Bói AI</title>
+<meta name="description" content="Hanaka — người điều phối cảm xúc của bạn qua từng suy nghĩ. Bảy lối bói: Tarot, cung hoàng đạo, thần số học, Kinh Dịch, tình duyên, con giáp và sự nghiệp.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Hanaka — về trang chủ">
+      <img src="assets/images/mascot.png" alt="" class="brand-avatar">
+      <span class="brand-text">
+        <span class="brand-name">Hanaka<em>.</em></span>
+        <span class="brand-tag">người điều phối cảm xúc</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Các mục bói">
+      <a href="#tarot">Tarot</a>
+      <a href="#zodiac">Hoàng đạo</a>
+      <a href="#numerology">Thần số</a>
+      <a href="#iching">Kinh Dịch</a>
+      <a href="#love">Tình duyên</a>
+      <a href="#career">Sự nghiệp</a>
+      <a href="#congiap">Con giáp</a>
+    </nav>
+    <button class="btn btn-gold btn-sm" id="open-oracle" type="button">✦ Hỏi Hanaka</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ TRANG CHỦ ============ -->
+  <section id="view-home" class="view">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">✦ Hanaka · Người điều phối cảm xúc</p>
+          <h1>Lắng nghe vũ trụ,<br><em>thấu hiểu chính mình</em></h1>
+          <p class="hero-lead">Mình là Hanaka — người điều phối cảm xúc của bạn qua từng suy nghĩ. Bảy lối bói: Tarot, hoàng đạo, thần số, Kinh Dịch, tình duyên, con giáp và sự nghiệp, cùng mình soi rọi từng ngã rẽ.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#boi">Bắt đầu hành trình</a>
+            <button class="btn btn-ghost" id="hero-ask" type="button">✦ Trò chuyện với Hanaka</button>
+          </div>
+          <div class="daily" id="daily" aria-live="polite">
+            <span class="daily-label">Vận may hôm nay</span>
+            <span class="daily-text">Đang đọc các vì sao…</span>
+          </div>
+        </div>
+        <figure class="hero-art" data-glow>
+          <img src="assets/images/hero.png" alt="Hanaka — nữ thầy bói anime ngồi bên bàn cầu thủy tinh dưới bầu trời đầy sao" fetchpriority="high">
+          <span class="glow-follow" aria-hidden="true"></span>
+          <div class="hero-runes" aria-hidden="true">
+            <span>☾</span><span>✦</span><span>✧</span><span>☽</span>
+          </div>
+          <figcaption class="hero-badge">✦ Hanaka · đang lắng nghe</figcaption>
+        </figure>
+      </div>
+
+      <section id="boi" class="section">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">✦ Chọn lối đi</p>
+          <h2>Hôm nay bạn muốn <em>soi đường</em> điều gì?</h2>
+          <p class="section-sub">Mỗi mục là một cách nhìn khác nhau về cùng một vận mệnh — chọn cái chạm đúng trực giác của bạn.</p>
+        </header>
+        <div class="card-grid">
+          <a class="feature-card" href="#tarot" data-reveal>
+            <span class="thumb"><img src="assets/images/thumb-tarot.png" alt="Lá bài Tarot phát sáng trên tay" loading="lazy"></span>
+            <h3>Tarot</h3>
+            <p>Rút ba lá Quá khứ — Hiện tại — Tương lai để nhìn rõ mạch chuyện đang diễn ra.</p>
+            <span class="go">Khám phá →</span>
+          </a>
+          <a class="feature-card" href="#zodiac" data-reveal>
+            <span class="thumb"><img src="assets/images/thumb-zodiac.png" alt="Vòng hoàng đạo mười hai cung" loading="lazy"></span>
+            <h3>Cung hoàng đạo</h3>
+            <p>Chỉ cần ngày sinh, vũ trụ sẽ kể bạn là ai và hôm nay dành tặng bạn điều gì.</p>
+            <span class="go">Khám phá →</span>
+          </a>
+          <a class="feature-card" href="#numerology" data-reveal>
+            <span class="thumb"><img src="assets/images/thumb-numerology.png" alt="Những con số vàng trôi trong tinh vân" loading="lazy"></span>
+            <h3>Thần số học</h3>
+            <p>Tên và ngày sinh của bạn ẩn chứa một con số chủ đạo — con số của cả đời người.</p>
+            <span class="go">Khám phá →</span>
+          </a>
+          <a class="feature-card" href="#iching" data-reveal>
+            <span class="thumb"><img src="assets/images/thumb-iching.png" alt="Ba đồng xu cổ và quẻ Kinh Dịch" loading="lazy"></span>
+            <h3>Kinh Dịch</h3>
+            <p>Gieo ba đồng xu sáu lần để nhận một quẻ trong 64 quẻ — lời khuyên ngàn năm.</p>
+            <span class="go">Khám phá →</span>
+          </a>
+          <a class="feature-card" href="#love" data-reveal>
+            <span class="thumb"><img src="assets/images/thumb-love.png" alt="Hai sợi chỉ đỏ quấn quanh trái tim" loading="lazy"></span>
+            <h3>Tình duyên</h3>
+            <p>Đặt ngày sinh hai người cạnh nhau, xem duyên phận đang đứng ở mức nào.</p>
+            <span class="go">Khám phá →</span>
+          </a>
+          <a class="feature-card" href="#career" data-reveal>
+            <span class="thumb"><img src="assets/images/thumb-career.png" alt="Hanaka bên la bàn phát sáng và bậc thang ánh sáng" loading="lazy"></span>
+            <h3>Sự nghiệp</h3>
+            <p>Hồ sơ nghề nghiệp, giai đoạn hiện tại và lộ trình 2026 dành riêng cho bạn.</p>
+            <span class="go">Khám phá →</span>
+          </a>
+          <a class="feature-card" href="#congiap" data-reveal>
+            <span class="thumb"><img src="assets/images/thumb-congiap.png" alt="Mười hai con giáp quanh mặt trăng" loading="lazy"></span>
+            <h3>12 con giáp</h3>
+            <p>Tuổi của bạn nói gì về tính cách, và năm Bính Ngọ 2026 mang đến điều gì?</p>
+            <span class="go">Khám phá →</span>
+          </a>
+          <button class="feature-card feature-ai" id="card-oracle" type="button" data-reveal>
+            <span class="thumb"><img src="assets/images/mascot.png" alt="Chân dung Hanaka với ánh sao trên tay" loading="lazy"></span>
+            <h3>Hỏi Hanaka</h3>
+            <p>Người điều phối cảm xúc của bạn qua từng suy nghĩ — hỏi bất cứ điều gì.</p>
+            <span class="go">Bắt đầu trò chuyện →</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section how" data-reveal>
+        <header class="section-head">
+          <p class="eyebrow">✦ Rất đơn giản</p>
+          <h2>Ba bước đến <em>một lời bói</em></h2>
+        </header>
+        <ol class="steps">
+          <li><span class="step-no">01</span><h3>Chọn mục bói</h3><p>Tarot, hoàng đạo, thần số, Kinh Dịch, tình duyên, sự nghiệp… tuỳ điều bạn đang băn khoăn.</p></li>
+          <li><span class="step-no">02</span><h3>Nhập vài thông tin</h3><p>Tên, ngày sinh hoặc một câu hỏi — chỉ cần thế là đủ để bắt đầu.</p></li>
+          <li><span class="step-no">03</span><h3>Nghe Hanaka luận giải</h3><p>Hanaka đan kết lá bài, quẻ dịch và con số thành lời nhắn riêng cho bạn.</p></li>
+        </ol>
+      </section>
+
+      <section class="section about" id="hanaka">
+        <div class="about-grid">
+          <figure class="about-art" data-glow data-reveal>
+            <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/images/hanaka.png" alt="Hanaka ngồi bên quả cầu pha lê dưới ánh trăng, những lá bài trải trên bàn" loading="lazy">
+            <span class="glow-follow" aria-hidden="true"></span>
+            <figcaption class="about-badge">✦ Hanaka</figcaption>
+          </figure>
+          <div class="about-copy" data-reveal>
+            <p class="eyebrow">✦ Gặp người lắng nghe</p>
+            <h2>Mình là <em>Hanaka</em></h2>
+            <p class="about-quote">“Người điều phối cảm xúc của bạn qua từng suy nghĩ.”</p>
+            <p class="hero-lead">Mình không đoán tương lai. Mình đọc những gì bạn đang mang theo — nỗi lo, mong muốn, và cả những dấu hiệu nhỏ mà bạn bỏ qua — rồi ghép chúng thành một lời nhắn đủ dịu để bạn nghe tiếp.</p>
+            <p class="hero-lead">Mỗi lần trải bài, mình đều nhắc bạn: lời bói là tấm gương, không phải bản án. Bạn vẫn là người quyết định bước tiếp theo.</p>
+            <ul class="about-stats">
+              <li><b>7</b><span>lối bói</span></li>
+              <li><b>64</b><span>quẻ Kinh Dịch</span></li>
+              <li><b>22</b><span>lá Ẩn Chính</span></li>
+              <li><b>1</b><span>người lắng nghe</span></li>
+            </ul>
+            <div class="hero-actions">
+              <button class="btn btn-gold" id="about-ask" type="button">✦ Trò chuyện với Hanaka</button>
+              <a class="btn btn-ghost" href="#boi">Chọn lối bói</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery" data-reveal>
+        <header class="section-head">
+          <p class="eyebrow">✦ Góc tĩnh lặng</p>
+          <h2>Những <em>mảnh vũ trụ</em> quanh Hanaka</h2>
+          <p class="section-sub">Sáu khung hình nhỏ trong căn phòng của Hanaka — nơi những câu hỏi được phản chiếu trước khi thành lời.</p>
+        </header>
+        <div class="gallery-grid">
+          <figure class="gallery-item wide">
+            <img src="assets/images/gallery-moon.png" alt="Mặt trăng lớn phía sau Hanaka trong đêm tím" loading="lazy">
+            <figcaption><b>Đêm trăng của Hanaka</b><span>Mặt trăng giữ những điều chưa nói.</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/images/gallery-cat.png" alt="Chú mèo đen bên những lá bài Tarot" loading="lazy">
+            <figcaption><b>Người bạn nhỏ</b><span>Mèo đen là người giữ bí mật.</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/images/gallery-crystal.png" alt="Quả cầu pha lê phát sáng trên bàn" loading="lazy">
+            <figcaption><b>Quả cầu pha lê</b><span>Nơi câu hỏi được phản chiếu.</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/images/gallery-tea.png" alt="Tách trà nóng bên ánh nến" loading="lazy">
+            <figcaption><b>Trà lúc nửa đêm</b><span>Hơi nước vẽ nên điều đang tới.</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="assets/images/gallery-constellation.png" alt="Bản đồ chòm sao vàng trên nền trời đêm" loading="lazy">
+            <figcaption><b>Bản đồ sao</b><span>Mỗi ngôi sao là một lựa chọn.</span></figcaption>
+          </figure>
+          <figure class="gallery-item banner">
+            <img src="assets/images/gallery-ink.png" alt="Mực đen lan trên giấy cùng những ký tự vàng" loading="lazy">
+            <figcaption><b>Mực và định mệnh</b><span>Có những chữ chỉ hiện ra khi bạn đủ tĩnh.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ TAROT ============ -->
+  <section id="view-tarot" class="view panel-view" hidden>
+    <div class="container">
+      <div class="sheet">
+        <a class="back" href="#home">← Về trang chủ</a>
+        <p class="eyebrow">✦ Tarot · 22 lá Ẩn Chính</p>
+        <h2>Ba lá bài, <em>ba ngã rẽ</em></h2>
+        <p class="panel-sub">Nhắm mắt, nghĩ đến điều bạn muốn hỏi, rồi rút ba lá: Quá khứ, Hiện tại và Tương lai.</p>
+        <form id="tarot-form" class="tool-form" autocomplete="off">
+          <div class="form-row">
+            <label class="field"><span>Tên của bạn</span><input id="tarot-name" type="text" placeholder="Ví dụ: Minh Anh" maxlength="40"></label>
+            <label class="field"><span>Câu hỏi (không bắt buộc)</span><input id="tarot-question" type="text" placeholder="Ví dụ: Chuyện tình cảm của tôi…" maxlength="120"></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">✦ Rút ba lá</button>
+            <button class="btn btn-ghost" type="reset">Xoá</button>
+          </div>
+        </form>
+        <div class="tarot-stage" id="tarot-cards"></div>
+        <div class="reading" id="tarot-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUNG HOÀNG ĐẠO ============ -->
+  <section id="view-zodiac" class="view panel-view" hidden>
+    <div class="container">
+      <div class="sheet">
+        <a class="back" href="#home">← Về trang chủ</a>
+        <p class="eyebrow">✦ Cung hoàng đạo</p>
+        <h2>Ngày sinh của bạn <em>thuộc về cung nào?</em></h2>
+        <p class="panel-sub">Nhập ngày sinh theo dạng <strong>ngày/tháng/năm</strong> — ví dụ 21/03/2005.</p>
+        <form id="zodiac-form" class="tool-form" autocomplete="off">
+          <div class="form-row">
+            <label class="field"><span>Tên của bạn</span><input id="z-name" type="text" placeholder="Ví dụ: Minh Anh" maxlength="40"></label>
+            <label class="field"><span>Ngày sinh</span><input id="z-dob" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" required></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">✦ Xem cung của tôi</button>
+            <button class="btn btn-ghost" type="reset">Xoá</button>
+          </div>
+        </form>
+        <div class="result" id="zodiac-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THẦN SỐ HỌC ============ -->
+  <section id="view-numerology" class="view panel-view" hidden>
+    <div class="container">
+      <div class="sheet">
+        <a class="back" href="#home">← Về trang chủ</a>
+        <p class="eyebrow">✦ Thần số học Pythagoras</p>
+        <h2>Con số <em>chủ đạo</em> của đời bạn</h2>
+        <p class="panel-sub">Tên và ngày sinh được quy về những con số từ 1 đến 9 (đặc biệt 11, 22, 33) — mỗi con số là một bản đồ tính cách.</p>
+        <form id="num-form" class="tool-form" autocomplete="off">
+          <div class="form-row">
+            <label class="field"><span>Họ và tên</span><input id="n-name" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" maxlength="60" required></label>
+            <label class="field"><span>Ngày sinh</span><input id="n-dob" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" required></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">✦ Tính con số của tôi</button>
+            <button class="btn btn-ghost" type="reset">Xoá</button>
+          </div>
+        </form>
+        <div class="result" id="num-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KINH DỊCH ============ -->
+  <section id="view-iching" class="view panel-view" hidden>
+    <div class="container">
+      <div class="sheet">
+        <a class="back" href="#home">← Về trang chủ</a>
+        <p class="eyebrow">✦ Kinh Dịch · 64 quẻ</p>
+        <h2>Gieo ba đồng xu, <em>nhận một lời</em></h2>
+        <p class="panel-sub">Mỗi lần gieo ba đồng xu tạo ra một hào. Sáu lần gieo — sáu hào — thành một quẻ. Hãy tập trung vào câu hỏi của bạn.</p>
+        <form id="iching-form" class="tool-form" autocomplete="off">
+          <label class="field"><span>Câu hỏi (không bắt buộc)</span><input id="iching-question" type="text" placeholder="Ví dụ: Tôi có nên đổi việc lúc này?" maxlength="120"></label>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">✦ Gieo quẻ</button>
+          </div>
+        </form>
+        <div class="iching-stage" id="iching-lines" aria-hidden="true"></div>
+        <div class="result" id="iching-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TÌNH DUYÊN ============ -->
+  <section id="view-love" class="view panel-view" hidden>
+    <div class="container">
+      <div class="sheet">
+        <a class="back" href="#home">← Về trang chủ</a>
+        <p class="eyebrow">✦ Bói tình duyên</p>
+        <h2>Duyên phận <em>của hai người</em></h2>
+        <p class="panel-sub">Nhập ngày sinh của hai bạn — vũ trụ sẽ nói xem hai đường tròn này giao nhau ở đâu.</p>
+        <form id="love-form" class="tool-form" autocomplete="off">
+          <div class="form-row">
+            <label class="field"><span>Bạn — tên</span><input id="l-name1" type="text" placeholder="Tên của bạn" maxlength="40"></label>
+            <label class="field"><span>Ngày sinh của bạn</span><input id="l-dob1" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" required></label>
+          </div>
+          <div class="form-row">
+            <label class="field"><span>Người ấy — tên</span><input id="l-name2" type="text" placeholder="Tên người ấy" maxlength="40"></label>
+            <label class="field"><span>Ngày sinh người ấy</span><input id="l-dob2" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" required></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">✦ Xem độ hợp</button>
+            <button class="btn btn-ghost" type="reset">Xoá</button>
+          </div>
+        </form>
+        <div class="result" id="love-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SỰ NGHIỆP ============ -->
+  <section id="view-career" class="view panel-view" hidden>
+    <div class="container">
+      <div class="sheet">
+        <a class="back" href="#home">← Về trang chủ</a>
+        <p class="eyebrow">✦ Bói sự nghiệp · Lộ trình 2026</p>
+        <h2>Con đường <em>sự nghiệp</em> của bạn</h2>
+        <p class="panel-sub">Số chủ đạo từ ngày sinh cho biết bạn hợp với kiểu công việc nào; giai đoạn bạn đang ở sẽ quyết định bước tiếp theo. Năm 2026 là <strong>Bính Ngọ</strong>.</p>
+        <form id="career-form" class="tool-form" autocomplete="off">
+          <div class="form-row">
+            <label class="field"><span>Tên của bạn</span><input id="c-name" type="text" placeholder="Ví dụ: Minh Anh" maxlength="40"></label>
+            <label class="field"><span>Ngày sinh</span><input id="c-dob" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10" required></label>
+          </div>
+          <div class="form-row">
+            <label class="field"><span>Bạn đang ở giai đoạn nào?</span>
+              <select id="c-phase">
+                <option value="tim-viec">Đang tìm việc / mới ra trường</option>
+                <option value="dang-lam" selected>Đang đi làm</option>
+                <option value="chuyen-huong">Muốn chuyển hướng</option>
+                <option value="khoi-nghiep">Ấp ủ khởi nghiệp</option>
+              </select>
+            </label>
+            <label class="field"><span>Điều bạn đang băn khoăn (không bắt buộc)</span><input id="c-question" type="text" placeholder="Ví dụ: Tôi có nên nhận lời mời mới?" maxlength="120"></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">✦ Xem lộ trình của tôi</button>
+            <button class="btn btn-ghost" type="reset">Xoá</button>
+          </div>
+        </form>
+        <div class="result" id="career-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CON GIÁP ============ -->
+  <section id="view-congiap" class="view panel-view" hidden>
+    <div class="container">
+      <div class="sheet">
+        <a class="back" href="#home">← Về trang chủ</a>
+        <p class="eyebrow">✦ Tử vi 12 con giáp</p>
+        <h2>Tuổi của bạn, <em>vận hạn năm nay</em></h2>
+        <p class="panel-sub">Nhập năm sinh dương lịch (1900 – 2100). Năm 2026 là <strong>Bính Ngọ</strong> — năm của ngựa lửa.</p>
+        <form id="giap-form" class="tool-form" autocomplete="off">
+          <div class="form-row">
+            <label class="field"><span>Tên của bạn</span><input id="g-name" type="text" placeholder="Ví dụ: Minh Anh" maxlength="40"></label>
+            <label class="field"><span>Năm sinh</span><input id="g-year" type="text" inputmode="numeric" placeholder="Ví dụ: 1990" maxlength="4" required></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">✦ Xem tuổi của tôi</button>
+            <button class="btn btn-ghost" type="reset">Xoá</button>
+          </div>
+        </form>
+        <div class="result" id="giap-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">✦ <em>Hanaka</em> — Người điều phối cảm xúc</p>
+    <p class="footer-tag">“Người điều phối cảm xúc của bạn qua từng suy nghĩ.”</p>
+    <p class="footer-note">Bảy lối bói, một người lắng nghe. Nội dung chỉ mang tính giải trí và chiêm nghiệm, không thay thế lời khuyên y khoa, pháp lý hay tài chính chuyên môn.</p>
+    <p class="footer-copy">© <span id="year">2026</span> · Làm bằng vì sao và một chút tò mò.</p>
+  </div>
+</footer>
+
+<!-- ============ KHUNG CHAT HANAKA ============ -->
+<aside class="drawer" id="oracle-drawer" hidden aria-label="Hanaka — thầy bói AI">
+  <header class="drawer-head">
+    <img src="assets/images/mascot.png" alt="" class="drawer-avatar">
+    <div class="drawer-title">
+      <strong>Hanaka</strong>
+      <span><i class="dot"></i> người điều phối cảm xúc</span>
+    </div>
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Đóng khung chat">✕</button>
+  </header>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-chips" id="chat-chips">
+    <button type="button" class="chip">Tình duyên của tôi thế nào?</button>
+    <button type="button" class="chip">Sự nghiệp sắp tới ra sao?</button>
+    <button type="button" class="chip">Tôi nên chú ý điều gì?</button>
+  </div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <input id="chat-input" type="text" placeholder="Hỏi Hanaka…" maxlength="200" aria-label="Câu hỏi của bạn">
+    <button class="send" type="submit" aria-label="Gửi câu hỏi">➤</button>
+  </form>
+  <p class="drawer-note">✦ Lời bói mang tính giải trí, hãy tự quyết định cuộc đời mình.</p>
+</aside>
+
+<noscript>
+  <div class="noscript">Trang cần bật JavaScript để các vì sao lên tiếng. Hãy bật JavaScript rồi tải lại nhé.</div>
+</noscript>
+
+<script src="js/core/ui.js"></script>
+<script src="js/core/oracle.js"></script>
+<script src="js/data/tarot.js"></script>
+<script src="js/data/zodiac.js"></script>
+<script src="js/data/numerology.js"></script>
+<script src="js/data/hexagram.js"></script>
+<script src="js/data/animals.js"></script>
+<script src="js/data/love.js"></script>
+<script src="js/data/career.js"></script>
+<script src="js/tools/zodiac.js"></script>
+<script src="js/tools/numerology.js"></script>
+<script src="js/tools/conGiap.js"></script>
+<script src="js/tools/love.js"></script>
+<script src="js/tools/iching.js"></script>
+<script src="js/tools/tarot.js"></script>
+<script src="js/tools/career.js"></script>
+<script src="js/core/effects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
