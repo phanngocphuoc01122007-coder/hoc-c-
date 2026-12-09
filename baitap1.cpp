@@ -1,16 +1,17 @@
-#include<iostream>
+#include<iostream> 
 using namespace std;
 
-int main (){
-    int nam;
-    cout <<"nhap nam bat ki: ";
-    cin >> nam;
-
-    if(nam % 4 == 0 && nam % 100 != 0 || nam % 400 == 0 ){
-        cout << "nam nhuan\n";
-    }else{
-        cout <<"nam ko nhuan\n";
+int main(){
+    int n;
+    cin >> n;
+    if (n < 0 || n > 12){
+        cout << "N khong hop le \n";
+        return 0;
     }
-
+    long long giaithua = 1;
+    for(int i = 1; i <= n; i++){
+        giaithua *= i;
+    }
+    cout << giaithua << endl;
     return 0;
 }
