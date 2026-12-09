@@ -36,6 +36,7 @@
     }
 
     function typeBot(bubble, text, onDone) {
+      if (currentTyping) currentTyping.skip();
       currentTyping = typeInto(bubble, text, {
         speed: 12, step: 3,
         onDone: () => {

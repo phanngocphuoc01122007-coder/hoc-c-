@@ -27,7 +27,7 @@
           <div class="giap-glyph" aria-hidden="true">${animal.glyph}</div>
           <div>
             <h3>${animal.con} — tuổi ${animal.vi}<span class="year-badge">${canChi}</span></h3>
-            <p class="giap-meta">Sinh năm ${year} · Địa chi ${animal.glyph} · ${animal.traits.join(" · ")}</p>
+            <p class="giap-meta">Sinh năm ${year} · Địa chi ${animal.vi} · ${animal.traits.join(" · ")}</p>
           </div>
         </div>
         <div class="info-grid">
