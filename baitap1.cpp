@@ -2,16 +2,21 @@
 using namespace std;
 
 int main(){
-    int n;
-    cin >> n;
-    if (n < 0 || n > 12){
-        cout << "N khong hop le \n";
-        return 0;
-    }
-    long long giaithua = 1;
-    for(int i = 1; i <= n; i++){
-        giaithua *= i;
-    }
-    cout << giaithua << endl;
+   int n;
+   cin >> n;
+   if(n < 0){
+    cout << "N ko hop le";
     return 0;
+   }
+   int soBanDau = n;
+   int soDao = 0;
+
+   while (n > 0){
+    int soCuoicung = n%10;
+    n = n / 10;
+    soDao = soDao * 10 + soCuoicung;
+
+   }
+  
+   cout << ((soDao == soBanDau)? "Yes" : "NO");
 }
