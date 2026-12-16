@@ -29,7 +29,7 @@ int main() {
     float bmi = suckhoe[1] / (chieuCaoM * chieuCaoM);
 
     cout << fixed << setprecision(2);
-    cout << "\n========= THONG TIN SUC KHOE =========\n";
+    cout << "========= THONG TIN SUC KHOE =========";
     cout << " Ho Ten     : " << hoTen << endl;
 
     // Chiều cao
