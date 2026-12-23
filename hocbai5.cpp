@@ -2,26 +2,25 @@
 using namespace std;
 
 int main(){
-    int m, n;
-    int a[100][100];
+    int n, a[1001];
+    cin >> n;
+    
+    for (int i = 0; i < n; i++)
+    cin >> a[i];
 
-    cout <<"nhap m va n: ";
-    cin >> m >> n;
-
-    cout <<"nhap cac phan tu:" << endl;
-    for(int i = 0; i < m; i++){
-        for (int j = 0; j < n; j++){
-            cin >> a[i][j];
+    for (int i = 0; i < n; i++){
+        bool seen = false;
+        for (int j = 0; j < i; j++)
+        if (a[j] == a[i]) {
+            seen = true;
+            break;
         }
-
-    }
-    cout <<"ma tran:" << endl;
-    for (int i = 0; i < m; i++){
-        for (int j = 0; j < n; j++){
-            cout << a[i][j] << " ";
-        }
-        cout << endl;
+        if (seen) continue;
+        int lan = 0;
+        for (int j = i; j < n; j++)
+            if (a[j] == a[i])
+            lan++;
+            cout << a[i] << " " << lan << endl;
     }
     return 0;
-
 }

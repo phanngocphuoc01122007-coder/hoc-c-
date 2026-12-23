@@ -2,31 +2,22 @@
 using namespace std;
 
 int main() {
-    int n;
-    int a[100];
-    cout << "Nhap so n: ";
+    int n, x, a[1001];
     cin >> n;
 
-    cout << "Nhap " << n << " so: ";
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
         cin >> a[i];
+        cin >> x;
+    int i = n - 1;
+    while (i >= 0 && a[i] > x ) {
+        a[i + 1] = a[i];
+        i--;
     }
+    a[i + 1] = x;
+    n++;
 
-    for (int i = 0; i < n - 1; i++) {
-       int viTriMax = i;
-       for (int j = i + 1; j < n; j++){
-        if (a[j] > a[viTriMax]){
-            viTriMax = j;
-        }
-       }
-       int tam = a[i];
-       a[i] = a[viTriMax];
-       a[viTriMax] = tam;
-    }
-
-    for (int i = 0; i < n; i++) {
-        cout << a[i];
-    }
+    for(int j = 0; j < n; j++)
+    cout << a[j] << " ";
     cout << endl;
 
     return 0;
